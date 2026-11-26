@@ -14,6 +14,8 @@ HTTPS/loopback endpoint. Для OpenCode Go переводчик автомат�
 Chat Completions, Responses или Messages по модели. API-ключи хранятся в macOS
 Keychain или Windows Credential Manager, отдельно для каждого Base URL.
 
+[Скачать переводчик CoC2 и открыть инструкцию по установке](https://vnrevival.fun/ru/games/corruption-of-champions-ii). На macOS для запуска игры нужен CrossOver.
+
 ## Документация
 
 - [Руководство пользователя](docs/USER_GUIDE.md) — запуск, управление,
