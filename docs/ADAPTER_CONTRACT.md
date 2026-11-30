@@ -61,6 +61,11 @@ src/games/example/
 
 Адаптер может дополнительно реализовать `isPrivateElement(element)`, `classifyNode(node)` и `findContextContainer(node)`. Эти функции имеют приоритет над декларативными селекторами и нужны только для игр со сложной разметкой.
 
+The optional `correctTranslation(source, translation, language, provider)` hook
+can correct a known game-specific rendering on a text node. It runs after
+context fragments are resolved, for both cached and fresh results. The hook
+must preserve unrelated text and leave the source, cache, and DOM structure intact.
+
 ## Инварианты ядра
 
 - Интерфейс по умолчанию английский; встроенные пресеты локализуют панель по выбору пользователя.

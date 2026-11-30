@@ -1048,6 +1048,7 @@
       context.deferred.push([node, source, translation, language, provider, context, dependencySource]);
       return;
     }
+    translation = adapter.correctTranslation?.(source, translation, language, provider) ?? translation;
     applied.set(node, { source, translation, language, provider, dependencySource });
     appliedNodes.add(node);
     if (settings.mode === "translated") {

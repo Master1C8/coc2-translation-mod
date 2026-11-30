@@ -22,6 +22,14 @@
     },
     hasSourceText(value, core) {
       return core.hasEnglishText(value);
+    },
+    correctTranslation(source, translation, language, provider) {
+      if (language !== "es" || provider !== "google" || !source.includes("Lead Coding: UpcastDrake")) {
+        return translation;
+      }
+      const credits = translation.replace(/codificación de clientes potenciales(?=:\s*UpcastDrake\b)/i, "Programación principal");
+      // The original YOU is a separate bold node, so the preceding label needs no preposition.
+      return /\bEditing by\s*$/.test(source) ? credits.replace(/Edición de(?=\s*$)/i, "Edición:") : credits;
     }
   });
 

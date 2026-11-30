@@ -631,6 +631,48 @@
     }
   })();
 
+  const spanishCreditsCorrected = await (async () => {
+    const api = window.__vnRevivalTranslator;
+    const provider = shadow.querySelector(".provider");
+    const language = shadow.querySelector(".language");
+    const source = "Lead Coding: UpcastDrake";
+    const probe = document.createElement("p");
+    probe.style.cssText = "position:fixed;top:20px;left:0";
+    probe.textContent = source;
+    document.body.append(probe);
+    const fetch = window.fetch;
+    let requests = 0;
+    window.fetch = async (input, options) => {
+      if (new URL(input, location.href).searchParams.get("q") !== source) return fetch(input, options);
+      requests += 1;
+      return { ok: true, json: async () => [[["Codificación de clientes potenciales: UpcastDrake", source]]] };
+    };
+    try {
+      for (const [select, value] of [[provider, "google"], [language, "es"]]) {
+        select.value = value;
+        select.dispatchEvent(new Event("change"));
+      }
+      api.showTranslations();
+      await api.translateScreen();
+      const freshCorrected = probe.textContent === "Programación principal: UpcastDrake";
+      api.showOriginal();
+      const originalPreserved = probe.textContent === source;
+      const cacheProbe = probe.cloneNode(true);
+      probe.replaceWith(cacheProbe);
+      try {
+        api.showTranslations();
+        await api.translateScreen();
+        return freshCorrected && originalPreserved && requests === 1
+          && cacheProbe.textContent === "Programación principal: UpcastDrake";
+      } finally {
+        cacheProbe.remove();
+      }
+    } finally {
+      window.fetch = fetch;
+      probe.remove();
+    }
+  })();
+
   const screenshotBatchFlow = await (async () => {
     const api = window.__vnRevivalTranslator;
     const provider = shadow.querySelector(".provider");
@@ -725,6 +767,7 @@
     defaultLanguage: defaultLanguage === "en",
     startsExpanded,
     sourceLanguageSkipsTranslation,
+    spanishCreditsCorrected,
     ...screenshotBatchFlow,
     bootstrapBeforeBodyCreatesOnePanel,
     defaultAutoTranslate,
