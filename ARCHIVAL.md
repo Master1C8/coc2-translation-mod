@@ -1,5 +1,38 @@
 # Source-only archival
 
+## CoC2 0.11.4 recovery
+
+The unpublished GitHub draft `recovery-0.11.4-2501502` retains the original
+Windows and macOS ZIPs, compact build and QA evidence, and their checksums.
+Both installers were built from
+`25015020c825d6326b855d1a751fc6ea3ba1a0ca`.
+With authenticated access to the draft, recover the exact originals into a
+fresh directory:
+
+```sh
+mkdir recovery-0.11.4
+gh release download recovery-0.11.4-2501502 \
+  --repo Master1C8/coc2-translation-mod --dir recovery-0.11.4
+(cd recovery-0.11.4 && shasum -a 256 -c ARCHIVAL-SHA256SUMS)
+```
+
+| Asset | SHA-256 |
+| --- | --- |
+| `CoC2-Translator-Windows-0.11.4.zip` | `051dbdc2273593c60bb4f8c27aaff45e4d8e4da1c6300257f26bbf4c6aea4610` |
+| `CoC2-Translator-macOS-0.11.4.zip` | `791b921a012c44911ba22e2787fed7701e04e478b16481b106a2ebddea58d074` |
+| `CoC2-0.11.4-2501502-evidence.zip` | `a04e6d6969212cb8554f26c7a632b699a6bd4dd89083fe686bf979acd0b83641` |
+
+On 2026-12-02, all three assets passed a fresh authenticated download and hash
+check. The normal build also passed from exported Git source, with a fresh
+Python environment and generated directories and the pinned Swift and SDK.
+Both package checks, the Python suite and browser smoke passed. The rebuild
+launched no game. Historical Windows main-menu and macOS credits-detail
+reviews passed, and the full macOS main-menu review is still pending. Preserve
+the pending review and its inputs. The published 0.11.3 release remains the
+public download.
+
+## Original recovery and development inputs
+
 Canonical source, game-specific manifest/adapter, editable app icons/assets,
 licenses, source tests and locked development dependency metadata are retained.
 No game copy, static translation pack, provider key or player save is required to
