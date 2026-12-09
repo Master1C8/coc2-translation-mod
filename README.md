@@ -62,3 +62,10 @@ Keychain или Windows Credential Manager, отдельно для каждог
 - Electron CDP и credential helper слушают только loopback Windows или macOS.
 
 Проект VN Revival: [vnrevival.fun](https://vnrevival.fun/).
+
+## Лицензия
+
+Copyright © 2026 CoC2 Translator contributors.
+
+Код переводчика распространяется по [WTFPL v2](LICENSE) и предоставляется
+«как есть», без гарантий в пределах, допускаемых применимым законом.
