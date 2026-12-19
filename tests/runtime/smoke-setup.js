@@ -110,7 +110,7 @@ window.fetch = async function (input, options = {}) {
         requestedLocale: request.locale,
       }) };
     }
-    if (url.pathname === "/v1/vnrevival/open-game-page") {
+    if (url.pathname === "/v1/vnrevival/open-game-page" || url.pathname === "/v1/vnrevival/open-discord") {
       window.openExternalRequests.push(JSON.parse(options.body));
       return { ok: true, json: async () => ({ ok: true, opened: true }) };
     }

@@ -910,6 +910,13 @@ class LocalServiceTests(unittest.TestCase):
                 "requested\n",
             )
 
+    def test_discord_opens_only_the_site_redirect(self):
+        with tempfile.TemporaryDirectory() as directory:
+            bridge = self.bridge(directory)
+            with mock.patch.object(bridge, "_open_external_url") as open_external:
+                self.assertTrue(bridge.open_discord()["opened"])
+            open_external.assert_called_once_with("https://vnrevival.fun/discord")
+
     def test_game_page_opens_only_canonical_vnrevival_url(self):
         with tempfile.TemporaryDirectory() as directory:
             bridge = self.bridge(directory)

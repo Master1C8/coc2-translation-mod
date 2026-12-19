@@ -174,7 +174,7 @@ done
 
 grep -Eq 'SITE_NAME = "VN Revival"' src/translator-runtime.js
 grep -Eq 'SITE_URL = "https://vnrevival.fun/"' src/translator-runtime.js
-grep -Fq 'https://discord.gg/QgyeWW3Jg' src/panel-view.js
+python3 -B scripts/check_discord.py src/panel-view.js src/translator-runtime.js src/local_service.py
 grep -Fq 'https://t.me/VnRevival' src/panel-view.js
 grep -Fq 'mailto:master1c8@proton.me' src/panel-view.js
 grep -Eq 'VNRevivalGameAdapter' "src/games/$GAME_ID/adapter.js"

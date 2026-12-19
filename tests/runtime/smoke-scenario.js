@@ -358,7 +358,10 @@
     && collapseButton.textContent === "−"
     && getComputedStyle(panel).width === "330px"
     && getComputedStyle(settingsPanel).display === "block";
-  const contactLinksPresent = shadow.querySelector('.contactIcon.discord')?.href === "https://discord.gg/QgyeWW3Jg"
+  const discordLink = shadow.querySelector(".contactIcon.discord");
+  const discordHandled = !discordLink.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+  const contactLinksPresent = discordLink.href === "https://vnrevival.fun/discord"
+    && discordHandled && window.localHelperCalls.filter(path => path === "/v1/vnrevival/open-discord").length === 1
     && shadow.querySelector('.contactIcon.telegram')?.href === "https://t.me/VnRevival"
     && shadow.querySelector('.contactIcon.email')?.getAttribute("href") === "mailto:master1c8@proton.me";
   autoCheckbox.closest(".autoToggle").click();

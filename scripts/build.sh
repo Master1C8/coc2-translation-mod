@@ -59,6 +59,7 @@ python3 "$ROOT/scripts/generate-openai-config.py" "$ROOT/src/openai-compatible.j
   cat "$ROOT/src/panel-view.js"
   cat "$BUILD_DIR/translator-runtime.js"
 } > "$BUILD_DIR/translator.bundle.js"
+python3 -B "$ROOT/scripts/check_discord.py" "$BUILD_DIR/translator.bundle.js" "$ROOT/src/local_service.py"
 
 if [[ "$APP_ONLY" == "0" ]]; then
   VNREVIVAL_GAME="$GAME_ID" "$ROOT/scripts/build-windows.sh" "$BUILD_DIR/translator.bundle.js"
