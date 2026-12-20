@@ -87,6 +87,40 @@ async function check(browser, bundle) {
     await page.keyboard.press("Control+Shift+t");
     await page.waitForFunction(() => calls.some(c => c.route === "translate"));
     verify((await translations())[0] === "test-2", "model sent");
+    // Hold a transport that ignores abort. The next target must render before release.
+    const passage = page.locator("#passages p");
+    await page.locator("#passages p", { hasText: "MARKER" }).waitFor();
+    await page.evaluate(() => {
+      const realFixture = window.fetch;
+      window.fetch = async (url, options) => {
+        const response = await realFixture(url, options);
+        if (!url.endsWith("/translate")) return response;
+        const { target } = JSON.parse(options.body);
+        if (target === "zh") {
+          window.oldSignal = options.signal;
+          await new Promise(resolve => { window.finishOld = resolve; });
+        }
+        return { ok: true, json: async () => ({ ok: true, translatedText: "RESULT-" + target }) };
+      };
+    });
+    await el("language").selectOption("zh");
+    await el("auto").evaluate(node => node.click());
+    await page.waitForFunction(() => !!window.finishOld, null, { timeout: 6000 });
+    await el("language").selectOption("sw");
+    try {
+      await page.waitForFunction(() => document.querySelector("#passages p").textContent === "RESULT-sw",
+        null, { timeout: 4500 });
+      verify(await page.evaluate(() => window.oldSignal.aborted), "old language request still active");
+    } finally {
+      await page.evaluate(() => window.finishOld());
+    }
+    await page.waitForTimeout(350);
+    verify(await passage.textContent() === "RESULT-sw", "late result overwrote the current language");
+    await el("language").selectOption("en");
+    verify(await passage.textContent() === "Fixture message", "source text lost on switch");
+    await el("auto").evaluate(node => node.click());
+    await el("language").selectOption("ru");
+
     for (const url of [first + "?key=marker", first + "#marker", "https://user:marker@example.invalid", "http://remote.invalid", first + "/%2e%2e"]) {
       await changeURL(url);
       verify((await saved()).openAICompatibleBaseURL === first && await endpoint.inputValue() === first, "invalid URL");

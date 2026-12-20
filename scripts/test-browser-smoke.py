@@ -68,7 +68,7 @@ def main() -> int:
                 stderr=log,
             )
             try:
-                deadline = time.monotonic() + 25
+                deadline = time.monotonic() + int(os.environ.get("VNREVIVAL_BROWSER_TEST_TIMEOUT", "25"))
                 last_title = ""
                 while time.monotonic() < deadline:
                     if process.poll() is not None:
