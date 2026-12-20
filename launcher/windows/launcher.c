@@ -481,6 +481,22 @@ static BOOL start_local_service(
     return TRUE;
 }
 
+// Avoid a blank or unresponsive Electron window on the Parallels virtual display.
+static const WCHAR *rendering_options(void)
+{
+    DISPLAY_DEVICEW adapter;
+    for (DWORD index = 0; ; ++index) {
+        ZeroMemory(&adapter, sizeof(adapter));
+        adapter.cb = sizeof(adapter);
+        if (!EnumDisplayDevicesW(NULL, index, &adapter, 0)) break;
+        if ((adapter.StateFlags & DISPLAY_DEVICE_PRIMARY_DEVICE) &&
+            wcsstr(adapter.DeviceString, L"Parallels Display Adapter")) {
+            return L" --disable-gpu";
+        }
+    }
+    return L"";
+}
+
 static BOOL launch_game(const WCHAR *steam_path, const WCHAR *game_path, const WCHAR *process_name, USHORT debug_port)
 {
     WCHAR steam_command[PATH_CAP * 2];
@@ -491,8 +507,8 @@ static BOOL launch_game(const WCHAR *steam_path, const WCHAR *game_path, const W
         _snwprintf(
             steam_command,
             sizeof(steam_command) / sizeof(steam_command[0]),
-            L"\"%ls\" -applaunch %lu \"--remote-debugging-address=127.0.0.1\" \"--remote-debugging-port=%u\"",
-            steam_path, (unsigned long)APP_ID, (unsigned int)debug_port);
+            L"\"%ls\" -applaunch %lu \"--remote-debugging-address=127.0.0.1\" \"--remote-debugging-port=%u\"%ls",
+            steam_path, (unsigned long)APP_ID, (unsigned int)debug_port, rendering_options());
         parent_dir(steam_path, game_dir);
         if (start_hidden_process(steam_command, game_dir, NULL, &process)) {
             CloseHandle(process.hThread);
@@ -505,8 +521,8 @@ static BOOL launch_game(const WCHAR *steam_path, const WCHAR *game_path, const W
     _snwprintf(
         game_command,
         sizeof(game_command) / sizeof(game_command[0]),
-        L"\"%ls\" --remote-debugging-address=127.0.0.1 --remote-debugging-port=%u",
-        game_path, (unsigned int)debug_port);
+        L"\"%ls\" --remote-debugging-address=127.0.0.1 --remote-debugging-port=%u%ls",
+        game_path, (unsigned int)debug_port, rendering_options());
     if (!start_hidden_process(game_command, game_dir, NULL, &process)) return FALSE;
     CloseHandle(process.hThread);
     CloseHandle(process.hProcess);

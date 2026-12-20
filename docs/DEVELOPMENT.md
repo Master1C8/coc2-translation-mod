@@ -92,3 +92,16 @@ The unsigned record proves the declared local build boundary, not independent
 attestation or a new real-game acceptance run.
 
 Local cross-compilation may select an explicit official Swift toolchain using `VNREVIVAL_SWIFTC` and a matching `SDKROOT`; `VNREVIVAL_TOOLCHAIN_RECEIPT` includes its verified distribution receipt. The provenance recipe records the actual compiler, frontend, compatibility libraries and SDK settings. Regression: an Apple Silicon-only CLT compatibility archive must not be accepted as evidence that an Intel macOS 12 binary linked; verify both architectures with the selected toolchain. Do not raise the minimum OS or disable compatibility autolinking to hide this failure.
+
+### Windows startup on Parallels
+
+Use the packaged Windows launcher with the Steam build on the Parallels primary
+display. Check the game process for `--disable-gpu` and the loopback debug address.
+With a physical primary adapter or no detected adapter, both Steam and direct
+launches must omit the graphics switch. Do not modify global Steam preferences.
+
+A responsive native window and a live debugging port alone can mask a white
+window. Wait for actual menu controls, confirm animation frames advance, and
+check that pointer events reach a game button. Collapse and restore the panel
+and verify both transitions on the Windows display. Check the menu again after
+two minutes. Record any provider isolation separately from launch results.

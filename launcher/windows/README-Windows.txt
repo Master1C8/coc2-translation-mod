@@ -3,7 +3,9 @@ https://vnrevival.fun/
 
 Supported systems: Windows 10/11 x64 and Windows 11 on Arm. On Arm devices,
 Windows runs this x64 package through its built-in application emulation.
-No separate Arm download is required.
+No separate Arm download is required. When the primary display uses the
+Parallels Display Adapter, the launcher starts the game with --disable-gpu
+to avoid a blank window. This applies only to that game session.
 
 1. Fully extract this ZIP to a regular folder.
 2. Close __GAME_TITLE__ if it is already running.

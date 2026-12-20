@@ -6,6 +6,7 @@
 
 1. Close CoC2 if it is running.
 2. On Windows, fully extract the ZIP and run `CoC2 Translator.exe`. The same package supports Windows 10/11 x64 and Windows 11 on Arm; Windows uses its built-in x64 application emulation on Arm.
+   On a Windows VM with a Parallels primary display, the launcher automatically adds `--disable-gpu` for the game session. It leaves Steam launch preferences and Windows display settings unchanged.
 3. On macOS, install CrossOver, install the Windows version of CoC2 in a CrossOver bottle, and open `CoC2 Translator.app`. The macOS app does not use Parallels or a native macOS game build.
 4. If automatic discovery fails, select the main `CoC II.exe` file in the CrossOver bottle or Windows installation that opened.
 5. Wait for the panel in the top-right corner.
